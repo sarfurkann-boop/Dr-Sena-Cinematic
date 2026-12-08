@@ -13,6 +13,7 @@ jobs:
         run: |
           export JAVA_HOME=$(dirname $(dirname $(readlink -f $(which javac))))
           SDK="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/opt/android-sdk}}"
+          sdkmanager --sdk_root="$SDK" "platform-tools" "platforms;android-34" "build-tools;34.0.0"
           mkdir -p "$HOME/.config/godot"
           mkdir -p "$HOME/.android"
           mkdir -p "$HOME/.local/share/godot/export_templates"
